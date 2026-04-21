@@ -2,11 +2,12 @@ import sqlite3
 from contextlib import contextmanager
 import os
 
-DATABASE_FILE = "books.db"
+DATABASE_FILE = "data/books.db"
 
 
 def init_db():
     """初始化数据库，创建图书信息表"""
+    os.makedirs(os.path.dirname(DATABASE_FILE), exist_ok=True)
     conn = sqlite3.connect(DATABASE_FILE)
     cursor = conn.cursor()
     
